@@ -1,0 +1,114 @@
+import java.sql.*;
+import java.util.ArrayList;
+
+public class Personne {
+    private int id;
+    private String nom;
+    private String prenom;
+
+    public Personne(String nom, String prenom){
+        this.nom = nom;
+        this.prenom = prenom;
+        this.id = -1;
+    }
+
+    public void setId(int id){
+        this.id=id;
+    }
+
+    public static ArrayList<Personne> findAll() throws SQLException {
+        ArrayList<Personne> listePersonne = new ArrayList<>();
+
+        Connection connect = DBConnection.getInstance();
+
+        String SQLPrep = "SELECT * FROM Personne;";
+        PreparedStatement prep = connect.prepareStatement(SQLPrep);
+
+        prep.execute();
+
+        ResultSet rs = prep.getResultSet();
+        // s'il y a un resultat
+        while (rs.next()) {
+            String nom = rs.getString("nom");
+            String prenom = rs.getString("prenom");
+            int id = rs.getInt("id");
+            Personne p = new Personne(nom, prenom);
+            p.setId(id);
+            listePersonne.add(p);
+        }
+
+        return listePersonne;
+    }
+
+    public static Personne findById(int id) throws SQLException {
+        Personne p = null;
+
+        Connection connect = DBConnection.getInstance();
+
+        String SQLPrep = "SELECT * FROM Personne" +
+                " WHERE id = ?";
+        PreparedStatement prep = connect.prepareStatement(SQLPrep);
+        prep.setInt(1, id);
+
+        prep.execute();
+
+        ResultSet rs = prep.getResultSet();
+        // s'il y a un resultat
+        while (rs.next()) {
+            String nom = rs.getString("nom");
+            String prenom = rs.getString("prenom");
+            int idP = rs.getInt("id");
+            p = new Personne(nom, prenom);
+            p.setId(idP);
+        }
+
+        return p;
+
+    }
+
+    public static ArrayList<Personne> findByName(String nomP) throws SQLException {
+        ArrayList<Personne> liste = new ArrayList<>();
+
+        Connection connect = DBConnection.getInstance();
+
+        String SQLPrep = "SELECT * FROM Personne" +
+                " WHERE nom = ?";
+
+        PreparedStatement preparedStatement = connect.prepareStatement(SQLPrep);
+        preparedStatement.setString(1, nomP);
+
+        preparedStatement.execute();
+
+        ResultSet rs = preparedStatement.getResultSet();
+        while(rs.next()){
+            String nom = rs.getString("nom");
+            String prenom = rs.getString("prenom");
+            int id = rs.getInt("id");
+            Personne p = new Personne(nom, prenom);
+            p.setId(id);
+            liste.add(p);
+        }
+        return liste;
+    }
+
+    public int getId() {
+        return id;
+    }
+
+    public String getNom() {
+        return nom;
+    }
+
+    public String getPrenom() {
+        return prenom;
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+        return ((Personne) obj).getId() == this.id && ((Personne) obj).getNom().equals(this.nom) && ((Personne) obj).getPrenom().equals(this.prenom);
+    }
+
+    public String toString(){
+        return id + " " + nom + " " + prenom;
+    }
+}

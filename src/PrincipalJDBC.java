@@ -1,7 +1,6 @@
 import java.sql.*;
-import java.util.Properties;
 
-public class Main {
+public class PrincipalJDBC {
     public static void main(String[] args) {
 
         try {
@@ -47,10 +46,10 @@ public class Main {
 
             // récupération de toutes les personnes + affichage
             System.out.println("***** AFFICHE TOUTES PERSONNES ***** ");
-            SQLPrep = "SELECT * FROM Personne;";
+            //SQLPrep = "SELECT * FROM Personne;";
             PreparedStatement prep1 = connect.prepareStatement(SQLPrep);
             prep1.execute();
-            rs = prep1.getResultSet();
+            /*rs = prep1.getResultSet();
             // s'il y a un resultat
             while (rs.next()) {
                 String nom = rs.getString("nom");
@@ -58,6 +57,8 @@ public class Main {
                 int id = rs.getInt("id");
                 System.out.println("-> (" + id + ") " + nom + ", " + prenom);
             }
+
+             */
 
             // suppression de la personne 1
             prep = connect.prepareStatement("DELETE FROM Personne WHERE id=?");

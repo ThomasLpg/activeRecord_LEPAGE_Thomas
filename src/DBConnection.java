@@ -34,8 +34,10 @@ public class DBConnection {
         return instance;
     }
 
-    public static void setNomDB(String nomDB){
-        dbName = nomDB;
-        instance = null;
+    public static synchronized void setNomDB(String nomDB){
+        if(nomDB!=null && nomDB !=dbName){
+            dbName = nomDB;
+            instance = null;
+        }
     }
 }
