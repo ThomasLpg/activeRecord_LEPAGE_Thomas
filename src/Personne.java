@@ -91,6 +91,63 @@ public class Personne {
         return liste;
     }
 
+    public static void createTable() throws SQLException {
+        Connection connect = DBConnection.getInstance();
+
+        String SQLPrep = "CREATE TABLE Personne (" +
+                "id INT(11) NOT NULL AUTO_INCREMENT, " +
+                "nom VARCHAR(40) NOT NULL, " +
+                "prenom VARCHAR(40) NOT NULL, " +
+                "PRIMARY KEY (id));";
+
+        PreparedStatement preparedStatement = connect.prepareStatement(SQLPrep);
+
+        preparedStatement.execute();
+    }
+
+    public static void deleteTable() throws SQLException {
+        Connection connect = DBConnection.getInstance();
+
+        String SQLPrep = "DROP TABLE Personne";
+
+        PreparedStatement preparedStatement = connect.prepareStatement(SQLPrep);
+
+        preparedStatement.execute();
+    }
+
+    public void save() throws SQLException{
+        Connection connect = DBConnection.getInstance();
+
+        String SQLPrep = "INSERT INTO Personne (nom, prenom) VALUES (?, ?)";
+
+        PreparedStatement preparedStatement = connect.prepareStatement(SQLPrep, Statement.RETURN_GENERATED_KEYS);
+        preparedStatement.setString(1, this.nom);
+        preparedStatement.setString(2, this.prenom);
+
+        preparedStatement.executeUpdate();
+
+        try (ResultSet keys = preparedStatement.getGeneratedKeys()) {
+            if (keys.next()) {
+                this.id = keys.getInt(1);
+            }
+        }
+    }
+
+    public void delete() throws SQLException{
+        Connection connect = DBConnection.getInstance();
+
+        String SQLprep = "DELETE FROM Personne " +
+                "WHERE id = ? ";
+
+        PreparedStatement preparedStatement = connect.prepareStatement(SQLprep);
+
+        preparedStatement.setInt(1, this.id);
+
+        preparedStatement.executeUpdate();
+
+        this.setId(-1);
+    }
+
     public int getId() {
         return id;
     }

@@ -1,3 +1,4 @@
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -6,19 +7,35 @@ import java.util.ArrayList;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.testng.AssertJUnit.assertNull;
 
 public class TestPersonne {
     @BeforeEach
-    public void init(){
-        Personne p1 = new Personne("Lepage", "Thomas");
-        Personne p2 = new Personne("Deflou", "Maxime");
-        Personne p3 = new Personne("Mathiot", "Theo");
+    //Creation table personne / insertion des données de test
+    public void init() throws SQLException {
+        Personne.createTable();
+
+        Personne p1 = new Personne("Spielberg", "Steven");
+        Personne p2 = new Personne("Scott", "Ridley");
+        Personne p3 = new Personne("Kurbrick", "Stanley");
+        Personne p4 = new Personne("Fincher", "David");
+
+        p1.save();
+        p2.save();
+        p3.save();
+        p4.save();
+
+    }
+
+    @AfterEach
+    public void end() throws SQLException {
+        Personne.deleteTable();
     }
 
     @Test
     public void testfindALL() throws SQLException {
         ArrayList<Personne> liste = Personne.findAll();
-        
+
         for (Personne p : liste){
             System.out.println(p.toString());
         }
@@ -45,4 +62,30 @@ public class TestPersonne {
         assertEquals(pTest, p);
     }
 
+    @Test
+    public void testSave() throws SQLException{
+        Personne p5 = new Personne("Lepage", "Thomas");
+        p5.save();
+
+        System.out.println(p5);
+
+        assertEquals(p5, Personne.findAll().getLast());
+    }
+
+    @Test
+    public void testDelete() throws SQLException{
+        Personne p5 = new Personne("Lepage", "Thomas");
+
+        p5.save();
+
+        System.out.println(p5);
+
+        int idp5 = p5.getId();
+        p5.delete();
+
+        assertNull(Personne.findById(idp5));
+        System.out.println(p5);
+
+
+    }
 }
