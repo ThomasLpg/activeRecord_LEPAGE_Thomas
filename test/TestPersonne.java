@@ -62,15 +62,36 @@ public class TestPersonne {
         assertEquals(pTest, p);
     }
 
+
     @Test
-    public void testSave() throws SQLException{
+    public void testSaveExiste() throws SQLException{
         Personne p5 = new Personne("Lepage", "Thomas");
         p5.save();
+
+        System.out.println(p5);
+        assertEquals(p5, Personne.findAll().getLast());
+
+        p5.setNom("Lambda");
+        p5.setPrenom("Lambda");
+
+        p5.save();
+
+        System.out.println(p5);
+        assertEquals(p5, Personne.findAll().getLast());
+    }
+
+
+    @Test
+    public void testSaveExistePas() throws SQLException{
+        Personne p5 = new Personne("Lepage", "Thomas");
+        p5.save();
+
 
         System.out.println(p5);
 
         assertEquals(p5, Personne.findAll().getLast());
     }
+
 
     @Test
     public void testDelete() throws SQLException{
@@ -85,7 +106,6 @@ public class TestPersonne {
 
         assertNull(Personne.findById(idp5));
         System.out.println(p5);
-
 
     }
 }

@@ -16,6 +16,14 @@ public class Personne {
         this.id=id;
     }
 
+    public void setNom(String nom) {
+        this.nom = nom;
+    }
+
+    public void setPrenom(String prenom) {
+        this.prenom = prenom;
+    }
+
     public static ArrayList<Personne> findAll() throws SQLException {
         ArrayList<Personne> listePersonne = new ArrayList<>();
 
@@ -115,21 +123,43 @@ public class Personne {
         preparedStatement.execute();
     }
 
-    public void save() throws SQLException{
+    public void saveNew() throws SQLException{
         Connection connect = DBConnection.getInstance();
-
         String SQLPrep = "INSERT INTO Personne (nom, prenom) VALUES (?, ?)";
 
         PreparedStatement preparedStatement = connect.prepareStatement(SQLPrep, Statement.RETURN_GENERATED_KEYS);
         preparedStatement.setString(1, this.nom);
         preparedStatement.setString(2, this.prenom);
-
         preparedStatement.executeUpdate();
 
-        try (ResultSet keys = preparedStatement.getGeneratedKeys()) {
-            if (keys.next()) {
-                this.id = keys.getInt(1);
-            }
+        ResultSet keys = preparedStatement.getGeneratedKeys();
+        if (keys.next()) {
+            this.id = keys.getInt(1);
+        }
+    }
+
+    public void update() throws SQLException{
+        Connection connect = DBConnection.getInstance();
+
+        String SQLPrep = "UPDATE Personne SET nom = ?, prenom = ? " +
+                "WHERE id = ? ";
+        PreparedStatement preparedStatement = connect.prepareStatement(SQLPrep, Statement.RETURN_GENERATED_KEYS);
+        preparedStatement.setString(1, this.nom);
+        preparedStatement.setString(2, this.prenom);
+        preparedStatement.setInt(3, this.id);
+        preparedStatement.executeUpdate();
+
+        ResultSet keys = preparedStatement.getGeneratedKeys();
+        if (keys.next()) {
+            this.id = keys.getInt(1);
+        }
+    }
+
+    public void save() throws SQLException{
+        if(this.id == -1){
+            saveNew();
+        } else if (id !=-1) {
+            update();
         }
     }
 
