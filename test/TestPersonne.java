@@ -10,15 +10,20 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.testng.AssertJUnit.assertNull;
 
 public class TestPersonne {
+    Personne p1;
+    Personne p2;
+    Personne p3;
+    Personne p4;
+
     @BeforeEach
     //Creation table personne / insertion des données de test
     public void init() throws SQLException {
         Personne.createTable();
 
-        Personne p1 = new Personne("Spielberg", "Steven");
-        Personne p2 = new Personne("Scott", "Ridley");
-        Personne p3 = new Personne("Kurbrick", "Stanley");
-        Personne p4 = new Personne("Fincher", "David");
+        p1 = new Personne("Spielberg", "Steven");
+        p2 = new Personne("Scott", "Ridley");
+        p3 = new Personne("Kurbrick", "Stanley");
+        p4 = new Personne("Fincher", "David");
 
         p1.save();
         p2.save();

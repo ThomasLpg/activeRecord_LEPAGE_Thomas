@@ -123,7 +123,7 @@ public class Personne {
         preparedStatement.execute();
     }
 
-    public void saveNew() throws SQLException{
+    private void saveNew() throws SQLException{
         Connection connect = DBConnection.getInstance();
         String SQLPrep = "INSERT INTO Personne (nom, prenom) VALUES (?, ?)";
 
@@ -138,7 +138,7 @@ public class Personne {
         }
     }
 
-    public void update() throws SQLException{
+    private void update() throws SQLException{
         Connection connect = DBConnection.getInstance();
 
         String SQLPrep = "UPDATE Personne SET nom = ?, prenom = ? " +
