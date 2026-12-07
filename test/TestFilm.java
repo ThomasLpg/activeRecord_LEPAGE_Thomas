@@ -17,17 +17,29 @@ public class TestFilm {
     private Film f6;
     private Film f7;
 
-    Personne spielberg = Personne.findById(1);
-    Personne scott = Personne.findById(2);
-    Personne kubrick = Personne.findById(3);
-    Personne fincher = Personne.findById(4);
 
-    public TestFilm() throws SQLException {
-    }
+
 
     @BeforeEach
     public void init() throws SQLException {
+        Personne.createTable();
+
+        Personne p1 = new Personne("Spielberg", "Steven");
+        Personne p2 = new Personne("Scott", "Ridley");
+        Personne p3 = new Personne("Kurbrick", "Stanley");
+        Personne p4 = new Personne("Fincher", "David");
+
+        p1.save();
+        p2.save();
+        p3.save();
+        p4.save();
+
         Film.createTable();
+
+        Personne spielberg = Personne.findById(1);
+        Personne scott = Personne.findById(2);
+        Personne kubrick = Personne.findById(3);
+        Personne fincher = Personne.findById(4);
 
         f1 = new Film("Arche perdue", spielberg);
         f2 = new Film("Alien", scott);
@@ -49,6 +61,7 @@ public class TestFilm {
     @AfterEach
     public void end() throws SQLException{
         Film.deleteTable();
+        Personne.deleteTable();
     }
 
 
@@ -89,6 +102,7 @@ public class TestFilm {
 
     @Test
     public void TestFindByRealisateur() throws SQLException{
+        Personne spielberg = Personne.findById(1);
         Film.findByRealisateur(spielberg);
     }
 
