@@ -1,3 +1,4 @@
+import activeRecord.DBConnection;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 

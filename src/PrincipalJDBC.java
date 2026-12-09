@@ -1,3 +1,5 @@
+import activeRecord.DBConnection;
+
 import java.sql.*;
 
 public class PrincipalJDBC {
@@ -46,7 +48,7 @@ public class PrincipalJDBC {
 
             // récupération de toutes les personnes + affichage
             System.out.println("***** AFFICHE TOUTES PERSONNES ***** ");
-            //SQLPrep = "SELECT * FROM Personne;";
+            //SQLPrep = "SELECT * FROM activeRecord.Personne;";
             PreparedStatement prep1 = connect.prepareStatement(SQLPrep);
             prep1.execute();
             /*rs = prep1.getResultSet();
